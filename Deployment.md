@@ -6,7 +6,16 @@ If desired, the project could be moved to an alternative hosting platform; howev
 
 ## Creating an S3 Bucket
 
-
+1. In the AWS Management Console, go to the S3 dashboard.
+2. Click "Create bucket".
+3. Fill out a name and region for this bucket. The specific name format doesn't really matter unless you plan to host it on its own separate domain, but you will need it later so make a note of it. Then click next.
+4. On the Properties screen, leave everything unchecked and click next.
+5. On the next screen, uncheck "Block all public access". You will need to check an "I understand the risks" checkbox. Don't worry about this -- you want the public to be able to see the objects in this bucket (they won't be able to modify them). Then click next.
+6. On the next screen, click "Create bucket" to create the bucket.
+7. Now that the bucket has been created, click on its name in the list of buckets to make some final changes to it.
+8. Click on the "Properties" tab, then the "Static Website Hosting" box. Select "Use this bucket to host a website" and enter "index.html" into the "Index document" field. Then click save.
+9. Back at the top of the page, click the "Permissions" tab, then select "Access Control List."
+10. Under the "Public Access" heading, click "Everyone." In the menu that pops out, select "List objects," then save.
 
 ## Creating an IAM User
 
