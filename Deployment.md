@@ -1,10 +1,27 @@
 # Deployment
 
-stat_dashboard_frontend is designed and set up for automatic build and deployment to a dedicated AWS S3 bucket, which is a cheap and low-maintenance way to host this static site. These deployment instructions are current as of April 2020 and assume AWS and Github administrator access. It should only need to be done **once**. Once the Github repository, AWS S3 bucket, and AWS IAM user are synced, Github's deployment actions will fire on every merge to master, pushing the latest version of the code live.
+This project is set up for automated deployment to a self-hosted server. On every successful merge to master, all relevant files will be automatically copied to the server. This is accomplished using Github secrets and the [scp-action](https://github.com/appleboy/scp-action) Github action.
+
+If the project ever needs to move to a different server, you will need to update the secrets in order to ensure the deployment keeps working:
+
+## Updating Github Secrets for SCP
+1. Go to [the Settings tab for the stat_dashboard_frontend project on Github](https://github.com/cityofsomerville/stat_dashboard_frontend/settings). You should only be able to access this area if you are a verified project admin.
+2. In the left-hand menu, click "Secrets."
+3. The secrets to modify are as follows:
+- `SERVER_HOST`: the IP address of the server
+- `SERVER_USERNAME`: the username to log into the server via ssh
+- `SERVER_PASSWORD`: the password to log into the server with `SERVER_USERNAME`
+- `SERVER_PATH`: the path to the directory from which files are served. You will need to ensure that the `SERVER_USERNAME` user has write permissions for this directory.
+
+## Via S3
+
+**Note: these instructions are out of date as the project has been moved to a self-hosted server instead; however, we are leaving them here in case anyone would like to move it back to AWS in the future.**
+
+stat_dashboard_frontend was designed and set up for automatic build and deployment to a dedicated AWS S3 bucket, which is a cheap and low-maintenance way to host this static site. These deployment instructions are current as of April 2020 and assume AWS and Github administrator access. It should only need to be done **once**. Once the Github repository, AWS S3 bucket, and AWS IAM user are synced, Github's deployment actions will fire on every merge to master, pushing the latest version of the code live.
 
 If desired, the project could be moved to an alternative hosting platform; however, much of the automated deployment capability would need to be modified.
 
-## Creating an S3 Bucket
+### Creating an S3 Bucket
 
 1. In the AWS Management Console, go to the S3 dashboard.
 2. Click "Create bucket".
@@ -17,7 +34,7 @@ If desired, the project could be moved to an alternative hosting platform; howev
 9. Back at the top of the page, click the "Permissions" tab, then select "Access Control List."
 10. Under the "Public Access" heading, click "Everyone." In the menu that pops out, select "List objects," then save.
 
-## Creating an IAM User
+### Creating an IAM User
 
 1. In the AWS management console, go to the Identity and Access Management (IAM) dashboard.
 2. Select "Users" from the left-hand menu.
@@ -59,7 +76,7 @@ If desired, the project could be moved to an alternative hosting platform; howev
 11. Review the details on the next screen to ensure everything looks good, then click "Create User" to finish creating the IAM user.
 12. On the final screen, you will see details for your new user, including its name, access key id, and secret access key. You will need these details for the next step, so either download the CSV or keep the tab open.
 
-## Setting up Github Secrets
+### Setting up Github Secrets
 
 1. Go to [the Settings tab for the stat_dashboard_frontend project on Github](https://github.com/cityofsomerville/stat_dashboard_frontend/settings). You should only be able to access this area if you are a verified project admin.
 2. In the left-hand menu, click "Secrets."
